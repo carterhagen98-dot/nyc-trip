@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NYC Christmas Trip</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0f3d2e"><style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Fraunces:opsz,wght@9..144,600..800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NYC Christmas Trip</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0f3d2e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="NYC Trip"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Fraunces:opsz,wght@9..144,600..800&family=Instrument+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
 <style>
 /* Layout: subway-sign header with one "line" per day; street map on top, that day's stops as a station list below. */
@@ -114,6 +114,17 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--extra);outline-offs
 .more .addr{color:var(--muted);font-size:13px;user-select:all}
 .go{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:var(--fri);color:#fff;text-decoration:none;font-weight:600;font-size:13px;border-radius:999px;padding:8px 14px}
 .stop.open>button .name{color:var(--c)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.go.alt{background:transparent;color:var(--fg);border:1px solid var(--muted);padding:7px 13px}
+.sub{font-size:13.5px;color:var(--muted)}
+.sub b{color:var(--fg);font-weight:600;margin-right:4px}
+.help{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--sign-muted);color:var(--sign-fg);font-family:var(--display);font-weight:700;font-size:13px;margin-left:8px;vertical-align:middle}
+.guide{border:1px solid var(--rule);background:var(--bg);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.guide h3{font-family:var(--serif);font-weight:700;font-size:18px;margin:0}
+.guide ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.guide .links{display:flex;flex-wrap:wrap;gap:8px}
+.guide .close{align-self:flex-start;font-weight:600;font-size:13px;color:var(--muted);text-decoration:underline;padding:4px 0}
+.maplibregl-ctrl-group{border-radius:10px!important}
 
 /* to-do */
 .todo-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
@@ -143,7 +154,7 @@ details.credits ul{padding-left:16px;margin:8px 0 0}
   <header class="sign">
     <div class="snow" id="snow" aria-hidden="true"></div>
     <div class="sign-in">
-      <div class="sign-top"><h1><svg viewBox="0 0 24 26" width="20" height="22" aria-hidden="true"><path d="M12 3.5l4.6 6.2h-2.4l4.3 5.8h-3l4 5.5H4.5l4-5.5h-3l4.3-5.8H7.4z" fill="#3fbf73"/><rect x="10.6" y="21" width="2.8" height="3.5" fill="#8a5a2b"/><circle cx="12" cy="3" r="2.2" fill="#f2c14e"/><circle cx="10" cy="12" r="1.1" fill="#ff5d62"/><circle cx="14.2" cy="16.5" r="1.1" fill="#ffd24a"/><circle cx="9" cy="18" r="1.1" fill="#7db4ff"/></svg>NYC Christmas Trip</h1><span class="dates">Dec 3 – 7</span></div>
+      <div class="sign-top"><h1><svg viewBox="0 0 24 26" width="20" height="22" aria-hidden="true"><path d="M12 3.5l4.6 6.2h-2.4l4.3 5.8h-3l4 5.5H4.5l4-5.5h-3l4.3-5.8H7.4z" fill="#3fbf73"/><rect x="10.6" y="21" width="2.8" height="3.5" fill="#8a5a2b"/><circle cx="12" cy="3" r="2.2" fill="#f2c14e"/><circle cx="10" cy="12" r="1.1" fill="#ff5d62"/><circle cx="14.2" cy="16.5" r="1.1" fill="#ffd24a"/><circle cx="9" cy="18" r="1.1" fill="#7db4ff"/></svg>NYC Christmas Trip</h1><span class="dates">Dec 3 – 7<button class="help" id="help" type="button" aria-label="How to use this map">?</button></span></div>
       <div class="tabs" role="tablist" id="tabs"></div>
     </div>
     <div class="lights" aria-hidden="true"></div>
@@ -273,6 +284,27 @@ const TODOS=[
 ];
 const CREDITS={"bagel": {"t": "Lox-and-bagel-02.jpg", "a": "Kristina D.C. Hoeppner", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Lox-and-bagel-02.jpg"}, "nolita": {"t": "Nolita Manhattan February 2026 016.jpg", "a": "Kidfly182", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Nolita_Manhattan_February_2026_016.jpg"}, "soho": {"t": "Cast-Iron 451-Broome-Street from Greene Street.jpg", "a": "Axel Tschentscher", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Cast-Iron_451-Broome-Street_from_Greene_Street.jpg"}, "dumpling": {"t": "Truffle Soup Dumplings at Din Tai Fung.jpg", "a": "Okadiputera", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Truffle_Soup_Dumplings_at_Din_Tai_Fung.jpg"}, "doyers": {"t": "Doyers Street, Chinatown, Manhattan, New York (7237357202).jpg", "a": "Ken Lund from Reno, Nevada, USA", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Doyers_Street,_Chinatown,_Manhattan,_New_York_(7237357202).jpg"}, "chinatown": {"t": "Mott Street, Chinatown, New York-L1002097.jpg", "a": "Frank Schulenburg", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Mott_Street,_Chinatown,_New_York-L1002097.jpg"}, "doyers2": {"t": "Doyers Street, Chinatown, Manhattan, New York (7237356826).jpg", "a": "Ken Lund from Reno, Nevada, USA", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Doyers_Street,_Chinatown,_Manhattan,_New_York_(7237356826).jpg"}, "ralphs": {"t": "Gertrude Rhinelander Waldo House - 2026 (55515226141).jpg", "a": "ajay_suresh", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Gertrude_Rhinelander_Waldo_House_-_2026_(55515226141).jpg"}, "park": {"t": "Bethesda terrace (11143p).jpg", "a": "Rhododendrites", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Bethesda_terrace_(11143p).jpg"}, "plaza": {"t": "New York City Snow Day, Christmas Day 2008 (3137402444).jpg", "a": "Jazz Guy from New Jersey, United States", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:New_York_City_Snow_Day,_Christmas_Day_2008_(3137402444).jpg"}, "stpats": {"t": "Exterior of St. Patrick's Cathedral (Manhattan) 25-10-2018.jpg", "a": "Sebring12Hrs", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Exterior_of_St._Patrick%27s_Cathedral_(Manhattan)_25-10-2018.jpg"}, "bryant": {"t": "Winter Village at Bryant Park (December 2023) 03.jpg", "a": "Kiran891", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Winter_Village_at_Bryant_Park_(December_2023)_03.jpg"}, "macys": {"t": "Macy's Believe 2021.jpg", "a": "Matthew Binebrink", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Macy%27s_Believe_2021.jpg"}, "tree": {"t": "Rockefeller Center Christmas Tree, 2023-12-02.jpg", "a": "JJonahJackalope", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Rockefeller_Center_Christmas_Tree,_2023-12-02.jpg"}, "saks": {"t": "Saks Fifth Avenue+New+York+Holiday+Windows+2020+xmas+windowalk 02.jpg", "a": "sabeen19", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Saks_Fifth_Avenue%2BNew%2BYork%2BHoliday%2BWindows%2B2020%2Bxmas%2Bwindowalk_02.jpg"}, "radiocity": {"t": "Radio CIty Music Hall at night Manhattan NYC.jpg", "a": "Daniel Dimitrov", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Radio_CIty_Music_Hall_at_night_Manhattan_NYC.jpg"}, "village": {"t": "Brownstone (1854) with front garden and iron gate, West 9th Street, Gr", "a": "Spencer Means from New York City, USA", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Brownstone_(1854)_with_front_garden_and_iron_gate,_West_9th_Street,_Greenwich_Village,_New_York_City_(22614777044).jpg"}, "chelsea": {"t": "Chelsea Market (9072948185).jpg", "a": "Matias Garabedian from Montreal, Canada", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Chelsea_Market_(9072948185).jpg"}, "highline": {"t": "High Line New York August 2013.jpg", "a": "King of Hearts", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:High_Line_New_York_August_2013.jpg"}, "hudson": {"t": "Hudson Yards Plaza March 2019 18.jpg", "a": "Epicgenius", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Hudson_Yards_Plaza_March_2019_18.jpg"}, "unionsq": {"t": "Union Square, San Francisco December 2016.jpg", "a": "Dllu", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Union_Square,_San_Francisco_December_2016.jpg"}, "rabbit": {"t": "Dead Rabbit - 24395363161.jpg", "a": "Edsel Little", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Dead_Rabbit_-_24395363161.jpg"}};
 
+/* ---------- add-ons keyed by stop name ---------- */
+const SUB={
+ "Go Bagels":"Canal St (6, J, N, Q, R)","Caffe Paradiso":"Spring St (6)","Blowouts at Lee Ren II":"Grand St (B, D)",
+ "SoHo browse and Canal St watches":"Prince St (R, W)","Deluxe Green Bo":"Canal St (6, J, N, Q, R)","Newspaper photo booth and Doyers St":"Canal St (6, J, N, Q, R)",
+ "Chinatown Holiday Market":"Grand St (B, D)","Follia":"14 St-Union Sq (4, 5, 6, L, N, Q, R)","Rolf's Christmas bar":"23 St (6)","Apotheke":"Canal St (6, J, N, Q, R)",
+ "Carter's place":"East Broadway (F) or Grand St (B, D)","Car from Carter's place":"",
+ "Ralph's Coffee":"68 St-Hunter College (6)","The Plaza and the Gossip Girl fountain":"5 Av/59 St (N, R, W)","St. Patrick's and the Fifth Ave windows":"5 Av/53 St (E, M)",
+ "Bryant Park Winter Village":"42 St-Bryant Park (B, D, F, M) or 5 Av (7)","Macy's Herald Square":"34 St-Herald Sq (B, D, F, M, N, Q, R)","Limusina":"34 St-Penn Station (A, C, E)",
+ "Rockefeller tree and Saks light show":"47-50 Sts-Rockefeller Ctr (B, D, F, M)","Rockettes at Radio City":"47-50 Sts-Rockefeller Ctr (B, D, F, M)",
+ "Senza Gluten":"W 4 St-Washington Sq (A, C, E, B, D, F, M)","West Village stroll":"Christopher St (1)","Chelsea Market":"14 St/8 Av (A, C, E, L)","Walk the High Line north":"14 St/8 Av (A, C, E, L)",
+ "Hudson Yards Christmas lights":"34 St-Hudson Yards (7)","La Dong":"14 St-Union Sq (4, 5, 6, L, N, Q, R)","Union Square":"14 St-Union Sq (4, 5, 6, L, N, Q, R)",
+ "Oscar Wilde":"28 St (R, W)","Zinc Bar":"W 4 St-Washington Sq (A, C, E, B, D, F, M)","The Dead Rabbit":"Whitehall St (R, W) or South Ferry (1)","Lamar's Bagel Express":"East Broadway (F)"};
+const CAL={"Follia":"follia","Limusina":"limusina","Rockettes at Radio City":"rockettes","La Dong":"la-dong"};
+const DRIVE={"Carter's place":["JFK Airport, Queens, NY","15 Eldridge St, New York, NY"],"Rockefeller tree and Saks light show":["441 9th Ave, New York, NY","Rockefeller Center, New York, NY"],"LaGuardia, Terminal C":["15 Eldridge St, New York, NY","LaGuardia Airport Terminal C, Queens, NY"]};
+DAYS.forEach(d=>d.stops.forEach(s=>{if(s.leg)return; if(SUB[s.n])s.sub=SUB[s.n]; if(CAL[s.n])s.cal=CAL[s.n]; if(DRIVE[s.n])s.dr=DRIVE[s.n]}));
+EXTRAS.forEach(s=>{if(SUB[s.n])s.sub=SUB[s.n]});
+const MTA="https://www.mta.info/";
+let WX=null, showGuide=true;
+try{showGuide=!localStorage.getItem("nyc-guide-seen")}catch(e){}
+function wxWord(c){return c===0?"Clear":c<=2?"Partly cloudy":c===3?"Cloudy":c<=48?"Foggy":c<=57?"Drizzle":c<=67?"Rain":c<=77?"Snow":c<=82?"Showers":c<=86?"Snow showers":"Storms"}
+
 /* ---------- state ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -316,6 +348,7 @@ const map=new maplibregl.Map({container:"map",style:styled(PAL[isDark()?"dark":"
 map.touchZoomRotate.disableRotation(); map.keyboard.disableRotation();
 map.addControl(new maplibregl.AttributionControl({compact:true}),"bottom-right");
 if(window.matchMedia("(min-width:900px)").matches)map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");
+map.addControl(new maplibregl.GeolocateControl({positionOptions:{enableHighAccuracy:true},trackUserLocation:true,showUserHeading:true,fitBoundsOptions:{maxZoom:15.5}}),"top-right");
 const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 let markers={}, mk=[], styleReady=false;
 function dist(a,b){const R=6371000,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
@@ -360,6 +393,8 @@ function drawMap(fit){
 
 /* ---------- panel ---------- */
 function gmaps(s){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s.n.replace(/ and .*/,"")+", "+(s.a||"")+", New York, NY")}
+function dirs(s){return "https://www.google.com/maps/dir/?api=1&destination="+s.ll[0]+"%2C"+s.ll[1]+"&travelmode="+(s._mode||"walking")}
+function drive(d){return "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(d[0])+"&destination="+encodeURIComponent(d[1])+"&travelmode=driving"}
 function stopHTML(s,key,c,exClass){
   const open=openKey===key;
   let isNow=false;
@@ -374,17 +409,24 @@ function stopHTML(s,key,c,exClass){
     if(s.p)h+=`<img src="photos/${s.p}.jpg" alt="${esc(s.n)}" loading="lazy">`;
     if(s.tip)h+=`<p>${esc(s.tip)}</p>`;
     if(s.a)h+=`<div class="addr">${esc(s.a)}</div>`;
-    if(s.ll)h+=`<a class="go" href="${gmaps(s)}" target="_blank" rel="noopener">Open in Google Maps</a>`;
-    h+=`</div>`}
+    if(s.sub)h+=`<div class="sub"><b>Nearest subway</b>${esc(s.sub)}</div>`;
+    h+=`<div class="btns">`;
+    if(s.ll)h+=`<a class="go" href="${dirs(s)}" target="_blank" rel="noopener">Directions from here</a>`;
+    if(s.dr)h+=`<a class="go${s.ll?" alt":""}" href="${drive(s.dr)}" target="_blank" rel="noopener">Check drive time</a>`;
+    if(s.cal)h+=`<a class="go alt" href="cal/${s.cal}.ics">Add to calendar</a>`;
+    if(s.ll&&!s.home)h+=`<a class="go alt" href="${gmaps(s)}" target="_blank" rel="noopener">See the place</a>`;
+    h+=`</div></div>`}
   return h+`</li>`;
 }
 function render(){
   const el=$("#content"); let h="";
+  if(showGuide)h+=`<section class="guide"><h3>How to use this</h3><ol><li>Pick a day at the top.</li><li>Tap the arrows on the map to step through the stops in order.</li><li>Tap any stop for the photo, tip, nearest subway and directions.</li><li>Tap the location button on the map to see where you are.</li><li>Keep it handy: in your browser's share menu, choose Add to Home Screen.</li></ol><div class="links"><a class="go alt" href="cal/all-bookings.ics">Add all 4 bookings to my calendar</a><a class="go alt" href="${MTA}" target="_blank" rel="noopener">Live subway status</a></div><button type="button" class="close" id="guide-close">Got it, hide this</button></section>`;
   const day=DAYS.find(d=>d.id===cur);
   if(day){
-    const ss=stopsOf(day); ss.forEach((s,i)=>{s._day=day.d; s._next=ss[i+1]?ss[i+1].m:1440});
+    const ss=stopsOf(day); let prev=HOME; ss.forEach((s,i)=>{s._day=day.d; s._next=ss[i+1]?ss[i+1].m:1440; if(s.ll){s._mode=dist(prev,s.ll)>900?"transit":"walking"; prev=s.ll}});
     h+=`<section class="dayhead" style="--c:var(${day.c})"><span class="eyebrow">${esc(day.eyebrow)}</span><h2>${esc(day.title)}</h2>`;
-    h+=`<div class="facts">${day.facts.map(f=>`<span>${esc(f[0])} <b>${esc(f[1])}</b></span>`).join("")}</div></section>`;
+    const w=WX&&WX[day.d];
+    h+=`<div class="facts">${day.facts.map(f=>`<span>${esc(f[0])} <b>${esc(f[1])}</b></span>`).join("")}${w?`<span>Forecast <b>${esc(wxWord(w.c))}, ${esc(w.hi)}° / ${esc(w.lo)}°${w.pp!=null?", "+esc(w.pp)+"% chance of rain or snow":""}</b></span>`:""}</div></section>`;
     if(day.id==="thu"||day.id==="mon")h+=`<div class="why" style="--c:var(${day.c})">${day.why}</div>`;
     else h+=`<details class="whyd" style="--c:var(${day.c})"><summary>Why this order</summary><div>${day.why.replace(/^<b>What changed:<\/b>\s*/,"")}</div></details>`;
     h+=`<ol class="line" style="--c:var(${day.c})">`; let idx=0;
@@ -420,6 +462,9 @@ function select(key,fromMap){
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]"); if(b)setTab(b.dataset.tab)});
 $("#content").addEventListener("click",e=>{const b=e.target.closest("button[data-key]"); if(b)select(b.dataset.key,false)});
 $("#content").addEventListener("change",e=>{const c=e.target.closest("input[data-i]"); if(!c)return; let d={}; try{d=JSON.parse(localStorage.getItem("nyc-todo")||"{}")}catch(x){} d[c.dataset.i]=c.checked; try{localStorage.setItem("nyc-todo",JSON.stringify(d))}catch(x){}});
+$("#help").addEventListener("click",()=>{showGuide=!showGuide; render(); $("#panel").scrollTop=0});
+$("#content").addEventListener("click",e=>{if(e.target.closest("#guide-close")){showGuide=false; try{localStorage.setItem("nyc-guide-seen","1")}catch(x){} render()}});
+fetch("https://api.open-meteo.com/v1/forecast?latitude=40.74&longitude=-73.99&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York&start_date=2026-12-03&end_date=2026-12-07").then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.daily)return; const d=j.daily; WX={}; d.time.forEach((t,i)=>{WX[+t.slice(8)]={c:+d.weather_code[i],hi:Math.round(d.temperature_2m_max[i]),lo:Math.round(d.temperature_2m_min[i]),pp:d.precipitation_probability_max[i]==null?null:Math.round(d.precipitation_probability_max[i])}}); render()}).catch(()=>{});
 $("#prev").addEventListener("click",()=>step(-1)); $("#next").addEventListener("click",()=>step(1));
 $("#mapbtn").addEventListener("click",()=>{const big=$("#app").classList.toggle("bigmap"); $("#mapbtn").textContent=big?"Smaller map":"Bigger map"; setTimeout(()=>map.resize(),280)});
 window.addEventListener("resize",()=>map.resize());
