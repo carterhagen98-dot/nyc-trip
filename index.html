@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NYC Christmas Trip</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0f3d2e"><meta property="og:title" content="NYC Christmas Trip"><meta property="og:description" content="Our day-by-day map for Dec 3 to 7."><meta property="og:type" content="website"><meta property="og:url" content="https://carterhagen98-dot.github.io/nyc-trip/"><meta property="og:image" content="https://carterhagen98-dot.github.io/nyc-trip/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="NYC Trip"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Fraunces:opsz,wght@9..144,600..800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NYC Christmas Trip</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0f3d2e"><meta property="og:title" content="NYC Christmas Trip"><meta property="og:description" content="Our day-by-day map for Dec 3 to 7."><meta property="og:type" content="website"><meta property="og:url" content="https://carterhagen98-dot.github.io/nyc-trip/"><meta property="og:image" content="https://carterhagen98-dot.github.io/nyc-trip/pigeon-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="NYC Trip"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Fraunces:opsz,wght@9..144,600..800&family=Instrument+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
 <style>
 /* Layout: subway-sign header with one "line" per day; street map on top, that day's stops as a station list below. */
@@ -94,7 +94,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--extra);outline-offs
 .line::before{content:"";position:absolute;left:13px;top:14px;bottom:14px;width:4px;background:var(--c);border-radius:2px;opacity:.9}
 .leg{position:relative;padding:5px 0 5px 44px;font-size:12.5px;color:var(--muted)}
 .leg::before{content:"";position:absolute;left:11px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--panel);border:2px solid var(--c)}
-.stop{position:relative}
+.stop{position:relative;scroll-margin-top:10px}
 .stop>button{display:grid;grid-template-columns:28px 1fr auto;gap:4px 14px;width:100%;text-align:left;padding:8px 0;align-items:start}
 .stop .num{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:14px;position:relative;z-index:1;box-shadow:0 0 0 3px var(--panel)}
 .stop .num.ex{color:var(--extra-fg);border-radius:7px}
@@ -151,7 +151,7 @@ details.credits ul{padding-left:16px;margin:8px 0 0}
 
 /* ---- layout v3: full-screen map, slim day bar, draggable card (phone); side panel (desktop) ---- */
 .app{position:fixed;inset:0;height:auto;display:block}
-.mapwrap{position:absolute;inset:0;flex:none;min-height:0}
+.mapwrap{position:absolute;inset:0;flex:none;min-height:0;z-index:0;isolation:isolate}
 .sign{position:absolute;top:0;left:0;right:0;z-index:5;padding-top:env(safe-area-inset-top,0px);box-shadow:0 2px 12px rgba(0,0,0,.25)}
 .sign-top{display:none}
 .sign-in{padding-block:4px 0}
@@ -178,7 +178,7 @@ details.credits ul{padding-left:16px;margin:8px 0 0}
   .sheet{position:relative;grid-column:1;grid-row:2;height:auto!important;min-height:0;border-radius:0;box-shadow:none;border-right:1px solid var(--rule)}
   .grab{display:none}
   .handle{cursor:default}
-  .mapwrap{position:relative;inset:auto;grid-column:2;grid-row:1/3}
+  .mapwrap{position:relative;inset:auto;grid-column:2;grid-row:1/3;z-index:0}
   .maplibregl-ctrl-top-right,.maplibregl-ctrl-top-left{top:0}
   .help{top:104px}
   .panel{border-right:0}
@@ -507,7 +507,7 @@ function select(key,fromMap){
   openKey=(openKey===key&&!fromMap)?null:key; render(); drawMap(false);
   const m=markers[key];
   if(openKey&&m){map.flyTo({center:[m[1],m[0]],zoom:Math.max(map.getZoom(),15.3),duration:600})}
-  if(openKey){const li=document.getElementById("s-"+key.replace(":","-")); if(li){const p=$("#panel"); const top=li.getBoundingClientRect().top-p.getBoundingClientRect().top+p.scrollTop-8; p.scrollTo({top,behavior:"smooth"})}}
+  if(openKey){const li=document.getElementById("s-"+key.replace(":","-")); if(li){const p=$("#panel"); const go=()=>{p.scrollTop+=li.getBoundingClientRect().top-p.getBoundingClientRect().top-10}; go(); requestAnimationFrame(go)}}
 }
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]"); if(b)setTab(b.dataset.tab)});
 $("#content").addEventListener("click",e=>{const b=e.target.closest("button[data-key]"); if(b)select(b.dataset.key,false)});
