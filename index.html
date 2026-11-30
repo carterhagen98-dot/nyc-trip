@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NYC Christmas Trip</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0f3d2e"><meta property="og:title" content="NYC Christmas Trip"><meta property="og:description" content="Our day-by-day map for Dec 3 to 7."><meta property="og:type" content="website"><meta property="og:url" content="https://carterhagen98-dot.github.io/nyc-trip/"><meta property="og:image" content="https://carterhagen98-dot.github.io/nyc-trip/pigeon-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="NYC Trip"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Fraunces:opsz,wght@9..144,600..800&family=Instrument+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NYC Christmas Trip</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0f3d2e"><meta property="og:title" content="NYC Christmas Trip"><meta property="og:description" content="Our day-by-day map for Dec 3 to 7."><meta property="og:type" content="website"><meta property="og:url" content="https://carterhagen98-dot.github.io/nyc-trip/"><meta property="og:image" content="https://carterhagen98-dot.github.io/nyc-trip/pigeon-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="NYC Trip"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Fraunces:opsz,wght@9..144,600..800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
 <style>
 /* Layout: subway-sign header with one "line" per day; street map on top, that day's stops as a station list below. */
 :root{
@@ -125,6 +125,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--extra);outline-offs
 .guide .links{display:flex;flex-wrap:wrap;gap:8px}
 .guide .close{align-self:flex-start;font-weight:600;font-size:13px;color:var(--muted);text-decoration:underline;padding:4px 0}
 .maplibregl-ctrl-group{border-radius:10px!important}
+.install{border:1px solid var(--rule);background:var(--bg);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
+.install b{font-family:var(--serif);font-weight:700;font-size:16.5px}
+.install .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.install .close{font-weight:600;font-size:13px;color:var(--muted);text-decoration:underline;padding:4px 0}
 
 /* to-do */
 .todo-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
@@ -204,7 +208,7 @@ details.credits ul{padding-left:16px;margin:8px 0 0}
   </section>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
+<script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
 <script>
 const HOME=[40.71491,-73.99388];
 const DAYS=[
@@ -338,7 +342,12 @@ const DRIVE={"Carter's place":["JFK Airport, Queens, NY","15 Eldridge St, New Yo
 DAYS.forEach(d=>d.stops.forEach(s=>{if(s.leg)return; if(SUB[s.n])s.sub=SUB[s.n]; if(CAL[s.n])s.cal=CAL[s.n]; if(DRIVE[s.n])s.dr=DRIVE[s.n]}));
 EXTRAS.forEach(s=>{if(SUB[s.n])s.sub=SUB[s.n]});
 const MTA="https://www.mta.info/";
-let WX=null, showGuide=true;
+let WX=null, showGuide=true, showInstall=false, installEvt=null;
+const standalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent), isTouch=("ontouchstart" in window)||navigator.maxTouchPoints>0;
+try{showInstall=!standalone&&isTouch&&!localStorage.getItem("nyc-install-seen")}catch(e){showInstall=!standalone&&isTouch}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;if(showInstall&&!showGuide)render()});
+window.addEventListener("appinstalled",()=>{showInstall=false;render()});
 try{showGuide=!localStorage.getItem("nyc-guide-seen")}catch(e){}
 function wxWord(c){return c===0?"Clear":c<=2?"Partly cloudy":c===3?"Cloudy":c<=48?"Foggy":c<=57?"Drizzle":c<=67?"Rain":c<=77?"Snow":c<=82?"Showers":c<=86?"Snow showers":"Storms"}
 
@@ -458,7 +467,8 @@ function stopHTML(s,key,c,exClass){
 }
 function render(){
   const el=$("#content"); let h="";
-  if(showGuide)h+=`<section class="guide"><h3>How to use this</h3><ol><li>Pick a day at the top.</li><li>Tap the arrows to step through the stops in order.</li><li>Drag the card up for the full list, or down for more map.</li><li>Tap any stop for the photo, tip, nearest subway and directions.</li><li>Tap the location button on the map to see where you are.</li><li>In your browser's share menu, choose Add to Home Screen. It opens like an app, with no address bar.</li></ol><div class="links"><a class="go alt" href="cal/all-bookings.ics">Add all 4 bookings to my calendar</a><a class="go alt" href="${MTA}" target="_blank" rel="noopener">Live subway status</a></div><button type="button" class="close" id="guide-close">Got it, hide this</button></section>`;
+  if(!showGuide&&showInstall)h+=`<section class="install"><b>Keep this on your home screen</b><span>${installEvt?"Install it and it opens like an app, full screen.":isIOS?"In Safari, tap the Share button (the square with an arrow), then Add to Home Screen. It opens full screen, like an app.":"Open your browser menu and choose Add to Home screen or Install app. It opens full screen, like an app."}</span><div class="row">${installEvt?`<button type="button" class="go" id="install-yes">Install</button>`:""}<button type="button" class="close" id="install-close">${installEvt?"Not now":"Got it"}</button></div></section>`;
+  if(showGuide)h+=`<section class="guide"><h3>How to use this</h3><ol><li>Pick a day at the top.</li><li>Tap the arrows to step through the stops in order.</li><li>Drag the card up for the full list, or down for more map.</li><li>Tap any stop for the photo, tip, nearest subway and directions.</li><li>Tap the location button on the map to see where you are.</li><li>Once you have opened it, the plan and photos still load with weak signal.</li><li>In your browser's share menu, choose Add to Home Screen. It opens like an app, with no address bar.</li></ol><div class="links"><a class="go alt" href="cal/all-bookings.ics">Add all 4 bookings to my calendar</a><a class="go alt" href="${MTA}" target="_blank" rel="noopener">Live subway status</a></div><button type="button" class="close" id="guide-close">Got it, hide this</button></section>`;
   const day=DAYS.find(d=>d.id===cur);
   if(day){
     const ss=stopsOf(day); let prev=HOME; ss.forEach((s,i)=>{s._day=day.d; s._next=ss[i+1]?ss[i+1].m:1440; if(s.ll){s._mode=dist(prev,s.ll)>900?"transit":"walking"; prev=s.ll}});
@@ -512,6 +522,11 @@ function select(key,fromMap){
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]"); if(b)setTab(b.dataset.tab)});
 $("#content").addEventListener("click",e=>{const b=e.target.closest("button[data-key]"); if(b)select(b.dataset.key,false)});
 $("#content").addEventListener("change",e=>{const c=e.target.closest("input[data-i]"); if(!c)return; let d={}; try{d=JSON.parse(localStorage.getItem("nyc-todo")||"{}")}catch(x){} d[c.dataset.i]=c.checked; try{localStorage.setItem("nyc-todo",JSON.stringify(d))}catch(x){}});
+$("#content").addEventListener("click",e=>{
+  if(e.target.closest("#install-close")){showInstall=false; try{localStorage.setItem("nyc-install-seen","1")}catch(x){} render()}
+  if(e.target.closest("#install-yes")&&installEvt){const ev=installEvt; installEvt=null; ev.prompt(); Promise.resolve(ev.userChoice).then(()=>{showInstall=false; try{localStorage.setItem("nyc-install-seen","1")}catch(x){} render()}).catch(()=>{})}
+});
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
 $("#help").addEventListener("click",()=>{showGuide=!showGuide; render(); $("#panel").scrollTop=0});
 $("#content").addEventListener("click",e=>{if(e.target.closest("#guide-close")){showGuide=false; try{localStorage.setItem("nyc-guide-seen","1")}catch(x){} render()}});
 fetch("https://api.open-meteo.com/v1/forecast?latitude=40.74&longitude=-73.99&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York&start_date=2026-12-03&end_date=2026-12-07").then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.daily)return; const d=j.daily; WX={}; d.time.forEach((t,i)=>{WX[+t.slice(8)]={c:+d.weather_code[i],hi:Math.round(d.temperature_2m_max[i]),lo:Math.round(d.temperature_2m_min[i]),pp:d.precipitation_probability_max[i]==null?null:Math.round(d.precipitation_probability_max[i])}}); render()}).catch(()=>{});
