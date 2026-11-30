@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NYC Christmas Trip</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0f3d2e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="NYC Trip"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Fraunces:opsz,wght@9..144,600..800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NYC Christmas Trip</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0f3d2e"><meta property="og:title" content="NYC Christmas Trip"><meta property="og:description" content="Our day-by-day map for Dec 3 to 7."><meta property="og:type" content="website"><meta property="og:url" content="https://carterhagen98-dot.github.io/nyc-trip/"><meta property="og:image" content="https://carterhagen98-dot.github.io/nyc-trip/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="NYC Trip"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Fraunces:opsz,wght@9..144,600..800&family=Instrument+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
 <style>
 /* Layout: subway-sign header with one "line" per day; street map on top, that day's stops as a station list below. */
@@ -148,23 +148,60 @@ details.credits ul{padding-left:16px;margin:8px 0 0}
   .mapbtn{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---- layout v3: full-screen map, slim day bar, draggable card (phone); side panel (desktop) ---- */
+.app{position:fixed;inset:0;height:auto;display:block}
+.mapwrap{position:absolute;inset:0;flex:none;min-height:0}
+.sign{position:absolute;top:0;left:0;right:0;z-index:5;padding-top:env(safe-area-inset-top,0px);box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.sign-top{display:none}
+.sign-in{padding-block:4px 0}
+.tabs{margin-top:0}
+.tab{padding:9px 4px 5px!important;font-size:10px;gap:2px}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:6;height:46%;display:flex;flex-direction:column;background:var(--panel);border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.22);transition:height .3s cubic-bezier(.2,.8,.2,1)}
+.sheet.drag{transition:none}
+.handle{flex:none;touch-action:none;cursor:grab;padding:8px max(12px,env(safe-area-inset-left,0px)) 10px;border-bottom:1px solid var(--rule);user-select:none;-webkit-user-select:none}
+.grab{display:block;width:40px;height:5px;border-radius:3px;background:var(--muted);opacity:.45;margin:0 auto 8px}
+.nav{position:static;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;background:none;border:0;box-shadow:none;border-radius:0;overflow:visible;font-size:inherit}
+.nav button{width:44px;height:44px;border-radius:50%;background:var(--bg);border:1px solid var(--rule);font-size:24px;padding-bottom:3px}
+.nav span{min-width:0;padding:0}
+.nav .mid{min-width:0;text-align:center;display:flex;flex-direction:column;gap:1px}
+#navlab{font-family:var(--display);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#navname{font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panel-in{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+.help{position:absolute;z-index:4;right:10px;top:calc(var(--signh,80px) + 52px);width:29px;height:29px;margin:0;background:var(--panel);color:var(--fg);border:0;box-shadow:0 0 0 2px rgba(0,0,0,.1);border-radius:8px;font-size:15px}
+.maplibregl-ctrl-top-right,.maplibregl-ctrl-top-left{top:var(--signh,80px)}
+@media (min-width:900px){
+  .app{display:grid;grid-template-columns:440px 1fr;grid-template-rows:auto 1fr}
+  .sign{position:relative;grid-column:1;grid-row:1;box-shadow:none}
+  .sign-top{display:flex}
+  .sign-in{padding-block:10px 0}
+  .sheet{position:relative;grid-column:1;grid-row:2;height:auto!important;min-height:0;border-radius:0;box-shadow:none;border-right:1px solid var(--rule)}
+  .grab{display:none}
+  .handle{cursor:default}
+  .mapwrap{position:relative;inset:auto;grid-column:2;grid-row:1/3}
+  .maplibregl-ctrl-top-right,.maplibregl-ctrl-top-left{top:0}
+  .help{top:104px}
+  .panel{border-right:0}
+}
 </style>
 
 <div class="app" id="app">
-  <header class="sign">
+  <div class="mapwrap"><div id="map"></div></div>
+  <header class="sign" id="sign">
     <div class="snow" id="snow" aria-hidden="true"></div>
     <div class="sign-in">
-      <div class="sign-top"><h1><svg viewBox="0 0 24 26" width="20" height="22" aria-hidden="true"><path d="M12 3.5l4.6 6.2h-2.4l4.3 5.8h-3l4 5.5H4.5l4-5.5h-3l4.3-5.8H7.4z" fill="#3fbf73"/><rect x="10.6" y="21" width="2.8" height="3.5" fill="#8a5a2b"/><circle cx="12" cy="3" r="2.2" fill="#f2c14e"/><circle cx="10" cy="12" r="1.1" fill="#ff5d62"/><circle cx="14.2" cy="16.5" r="1.1" fill="#ffd24a"/><circle cx="9" cy="18" r="1.1" fill="#7db4ff"/></svg>NYC Christmas Trip</h1><span class="dates">Dec 3 – 7<button class="help" id="help" type="button" aria-label="How to use this map">?</button></span></div>
+      <div class="sign-top"><h1><svg viewBox="0 0 24 26" width="20" height="22" aria-hidden="true"><path d="M12 3.5l4.6 6.2h-2.4l4.3 5.8h-3l4 5.5H4.5l4-5.5h-3l4.3-5.8H7.4z" fill="#3fbf73"/><rect x="10.6" y="21" width="2.8" height="3.5" fill="#8a5a2b"/><circle cx="12" cy="3" r="2.2" fill="#f2c14e"/><circle cx="10" cy="12" r="1.1" fill="#ff5d62"/><circle cx="14.2" cy="16.5" r="1.1" fill="#ffd24a"/><circle cx="9" cy="18" r="1.1" fill="#7db4ff"/></svg>NYC Christmas Trip</h1><span class="dates">Dec 3 – 7</span></div>
       <div class="tabs" role="tablist" id="tabs"></div>
     </div>
     <div class="lights" aria-hidden="true"></div>
   </header>
-  <div class="mapwrap">
-    <div id="map"></div>
-    <div class="nav" id="nav"><button type="button" id="prev" aria-label="Previous stop">&#8249;</button><span id="navlab"></span><button type="button" id="next" aria-label="Next stop">&#8250;</button></div>
-    <button class="mapbtn" id="mapbtn" type="button">Bigger map</button>
-  </div>
-  <main class="panel" id="panel"><div class="panel-in" id="content"></div></main>
+  <button class="help" id="help" type="button" aria-label="How to use this map">?</button>
+  <section class="sheet" id="sheet">
+    <div class="handle" id="handle"><span class="grab"></span>
+      <div class="nav" id="nav"><button type="button" id="prev" aria-label="Previous stop">&#8249;</button><div class="mid"><span id="navlab"></span><span id="navname"></span></div><button type="button" id="next" aria-label="Next stop">&#8250;</button></div>
+    </div>
+    <main class="panel" id="panel"><div class="panel-in" id="content"></div></main>
+  </section>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
@@ -346,7 +383,7 @@ function styled(p){
 }
 const map=new maplibregl.Map({container:"map",style:styled(PAL[isDark()?"dark":"light"]),center:[HOME[1],HOME[0]],zoom:12.5,minZoom:11,maxZoom:18,maxBounds:[[-74.09,40.66],[-73.88,40.83]],attributionControl:false,dragRotate:false,pitchWithRotate:false});
 map.touchZoomRotate.disableRotation(); map.keyboard.disableRotation();
-map.addControl(new maplibregl.AttributionControl({compact:true}),"bottom-right");
+map.addControl(new maplibregl.AttributionControl({compact:true}),window.matchMedia("(min-width:900px)").matches?"bottom-right":"top-left");
 if(window.matchMedia("(min-width:900px)").matches)map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");
 map.addControl(new maplibregl.GeolocateControl({positionOptions:{enableHighAccuracy:true},trackUserLocation:true,showUserHeading:true,fitBoundsOptions:{maxZoom:15.5}}),"top-right");
 const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -386,9 +423,10 @@ function drawMap(fit){
       addPin(s.ll,`<div class="pin ex${openKey===key?" on":""}" style="--c:var(--extra)" title="${esc(s.n)}">+</div>`,key,openKey===key?30:10)}); pts.push(HOME)}
   addPin(HOME,`<div class="pin home" title="Carter's place">HQ</div>`,null,5);
   drawRoute(feats,color);
-  if(fit){ const fp=(day&&day.id==="fri")?pts.filter(p=>p[0]<40.726):pts;
-    if(cur==="todo"||fp.length<2){ if(cur==="todo")map.fitBounds([[-74.02,40.70],[-73.955,40.78]],{padding:20,duration:0}); else map.jumpTo({center:[HOME[1],HOME[0]],zoom:14}); }
-    else{const b=new maplibregl.LngLatBounds(); fp.forEach(p=>b.extend([p[1],p[0]])); map.fitBounds(b,{padding:{top:40,bottom:92,left:36,right:36},maxZoom:15.2,duration:0})} }
+  if(fit){ try{map.setPadding(camPad())}catch(e){}
+    const fp=(day&&day.id==="fri")?pts.filter(p=>p[0]<40.726):(day&&(day.id==="sat"||day.id==="sun"))?pts.filter(p=>p!==HOME):pts;
+    if(cur==="todo"||fp.length<2){ if(cur==="todo")map.fitBounds([[-74.02,40.70],[-73.955,40.78]],{padding:0,duration:0}); else map.jumpTo({center:[HOME[1],HOME[0]],zoom:14}); }
+    else{const b=new maplibregl.LngLatBounds(); fp.forEach(p=>b.extend([p[1],p[0]])); map.fitBounds(b,{padding:0,maxZoom:15.2,duration:0})} }
 }
 
 /* ---------- panel ---------- */
@@ -420,7 +458,7 @@ function stopHTML(s,key,c,exClass){
 }
 function render(){
   const el=$("#content"); let h="";
-  if(showGuide)h+=`<section class="guide"><h3>How to use this</h3><ol><li>Pick a day at the top.</li><li>Tap the arrows on the map to step through the stops in order.</li><li>Tap any stop for the photo, tip, nearest subway and directions.</li><li>Tap the location button on the map to see where you are.</li><li>Keep it handy: in your browser's share menu, choose Add to Home Screen.</li></ol><div class="links"><a class="go alt" href="cal/all-bookings.ics">Add all 4 bookings to my calendar</a><a class="go alt" href="${MTA}" target="_blank" rel="noopener">Live subway status</a></div><button type="button" class="close" id="guide-close">Got it, hide this</button></section>`;
+  if(showGuide)h+=`<section class="guide"><h3>How to use this</h3><ol><li>Pick a day at the top.</li><li>Tap the arrows to step through the stops in order.</li><li>Drag the card up for the full list, or down for more map.</li><li>Tap any stop for the photo, tip, nearest subway and directions.</li><li>Tap the location button on the map to see where you are.</li><li>In your browser's share menu, choose Add to Home Screen. It opens like an app, with no address bar.</li></ol><div class="links"><a class="go alt" href="cal/all-bookings.ics">Add all 4 bookings to my calendar</a><a class="go alt" href="${MTA}" target="_blank" rel="noopener">Live subway status</a></div><button type="button" class="close" id="guide-close">Got it, hide this</button></section>`;
   const day=DAYS.find(d=>d.id===cur);
   if(day){
     const ss=stopsOf(day); let prev=HOME; ss.forEach((s,i)=>{s._day=day.d; s._next=ss[i+1]?ss[i+1].m:1440; if(s.ll){s._mode=dist(prev,s.ll)>900?"transit":"walking"; prev=s.ll}});
@@ -444,7 +482,19 @@ function render(){
   el.innerHTML=h; renderNav();
 }
 function keysOf(){const day=DAYS.find(d=>d.id===cur); if(day)return day.stops.filter(s=>!s.leg).map((s,i)=>day.id+":"+i); if(cur==="extras")return EXTRAS.map((s,i)=>"extras:"+i); return []}
-function renderNav(){const k=keysOf(),i=k.indexOf(openKey); $("#nav").hidden=!k.length; $("#navlab").textContent=i<0?"Start the day":"Stop "+(i+1)+" of "+k.length; $("#prev").disabled=i<=0; $("#next").disabled=i>=k.length-1}
+function stopAt(key){const p=key.split(":"); return p[0]==="extras"?EXTRAS[+p[1]]:DAYS.find(x=>x.id===p[0]).stops.filter(s=>!s.leg)[+p[1]]}
+function renderNav(){const k=keysOf(),i=k.indexOf(openKey),day=DAYS.find(d=>d.id===cur);
+  const title=day?day.eyebrow.split(" · ")[0]:cur==="extras"?"Extras and backups":"To-do before you go";
+  $("#prev").style.visibility=$("#next").style.visibility=k.length?"visible":"hidden";
+  if(i<0){$("#navlab").textContent=k.length?k.length+" stops · tap the arrow to start":"Tick things off as you go"; $("#navname").textContent=title}
+  else{$("#navlab").textContent="Stop "+(i+1)+" of "+k.length; $("#navname").textContent=stopAt(k[i]).n}
+  $("#prev").disabled=i<=0; $("#next").disabled=i>=k.length-1}
+const sheet=$("#sheet"), appEl=$("#app"); let sheetState="half";
+const isPhone=()=>!window.matchMedia("(min-width:900px)").matches;
+function signH(){return isPhone()?$("#sign").offsetHeight:0}
+function snapH(n){const H=appEl.clientHeight; return n==="peek"?Math.round(Math.min(170,H*.3)):n==="full"?H-signH()-8:Math.round(H*.46)}
+function setSheet(n){sheetState=n; sheet.style.height=isPhone()?snapH(n)+"px":""; document.documentElement.style.setProperty("--signh",signH()+"px"); try{map.easeTo({padding:camPad(),duration:250})}catch(e){}}
+function camPad(){if(!isPhone())return {top:40,bottom:40,left:40,right:40}; const H=appEl.clientHeight; return {top:signH()+34,bottom:Math.round(Math.min(snapH(sheetState),H*.5))+26,left:34,right:34}}
 function step(d){const k=keysOf(); let i=k.indexOf(openKey)+d; if(i<0||i>=k.length)return; select(k[i],true)}
 function renderTabs(){
   let h=DAYS.map(d=>`<button class="tab" role="tab" data-tab="${d.id}" aria-selected="${cur===d.id}" style="--c:var(${d.c})"><span class="bullet">${d.d}</span>${d.lab}</button>`).join("");
@@ -452,7 +502,7 @@ function renderTabs(){
   h+=`<button class="tab" role="tab" data-tab="todo" aria-selected="${cur==="todo"}" style="--c:var(--sign-fg)"><span class="bullet sq todo">${TODOS.length}</span>To-do</button>`;
   $("#tabs").innerHTML=h;
 }
-function setTab(t){cur=t;openKey=null;try{localStorage.setItem("nyc-tab",t)}catch(e){} try{history.replaceState(null,"","#"+t)}catch(e){} renderTabs();render();drawMap(true);$("#panel").scrollTop=0}
+function setTab(t){cur=t;openKey=null;try{localStorage.setItem("nyc-tab",t)}catch(e){} try{history.replaceState(null,"","#"+t)}catch(e){} if(sheetState==="full")setSheet("half"); renderTabs();render();drawMap(true);$("#panel").scrollTop=0}
 function select(key,fromMap){
   openKey=(openKey===key&&!fromMap)?null:key; render(); drawMap(false);
   const m=markers[key];
@@ -466,15 +516,24 @@ $("#help").addEventListener("click",()=>{showGuide=!showGuide; render(); $("#pan
 $("#content").addEventListener("click",e=>{if(e.target.closest("#guide-close")){showGuide=false; try{localStorage.setItem("nyc-guide-seen","1")}catch(x){} render()}});
 fetch("https://api.open-meteo.com/v1/forecast?latitude=40.74&longitude=-73.99&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York&start_date=2026-12-03&end_date=2026-12-07").then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.daily)return; const d=j.daily; WX={}; d.time.forEach((t,i)=>{WX[+t.slice(8)]={c:+d.weather_code[i],hi:Math.round(d.temperature_2m_max[i]),lo:Math.round(d.temperature_2m_min[i]),pp:d.precipitation_probability_max[i]==null?null:Math.round(d.precipitation_probability_max[i])}}); render()}).catch(()=>{});
 $("#prev").addEventListener("click",()=>step(-1)); $("#next").addEventListener("click",()=>step(1));
-$("#mapbtn").addEventListener("click",()=>{const big=$("#app").classList.toggle("bigmap"); $("#mapbtn").textContent=big?"Smaller map":"Bigger map"; setTimeout(()=>map.resize(),280)});
-window.addEventListener("resize",()=>map.resize());
+(function(){const h=$("#handle"); let y0=0,h0=0,drag=false,moved=0;
+  h.addEventListener("pointerdown",e=>{if(!isPhone()||e.target.closest("button"))return; drag=true;moved=0;y0=e.clientY;h0=sheet.offsetHeight;sheet.classList.add("drag");try{h.setPointerCapture(e.pointerId)}catch(x){}});
+  h.addEventListener("pointermove",e=>{if(!drag)return; const d=e.clientY-y0; moved=Math.max(moved,Math.abs(d)); sheet.style.height=Math.max(snapH("peek"),Math.min(snapH("full"),h0-d))+"px"});
+  const end=()=>{if(!drag)return; drag=false; sheet.classList.remove("drag"); const hh=sheet.offsetHeight, order=["peek","half","full"];
+    if(moved<6){setSheet(sheetState==="half"?"full":"half");return}
+    let best=order.reduce((a,b)=>Math.abs(snapH(b)-hh)<Math.abs(snapH(a)-hh)?b:a);
+    if(best===sheetState&&Math.abs(hh-h0)>40){const i=order.indexOf(sheetState)+(hh>h0?1:-1); if(order[i])best=order[i]}
+    setSheet(best)};
+  h.addEventListener("pointerup",end); h.addEventListener("pointercancel",end);
+})();
+window.addEventListener("resize",()=>{setSheet(sheetState);map.resize()});
 window.addEventListener("hashchange",()=>{const t=location.hash.slice(1); if(t!==cur&&/^(thu|fri|sat|sun|mon|extras|todo)$/.test(t))setTab(t)});
 let fitted=false;
 map.on("style.load",()=>{styleReady=true;drawMap(!fitted);fitted=true});
 const retheme=()=>{styleReady=false; map.setStyle(styled(PAL[isDark()?"dark":"light"]))};
 try{window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",retheme); new MutationObserver(retheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})}catch(e){}
 (function(){const sn=$("#snow"); if(!sn)return; let h=""; for(let i=0;i<22;i++){const z=2+Math.random()*3; h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;animation-duration:${(7+Math.random()*8).toFixed(1)}s;animation-delay:-${(Math.random()*12).toFixed(1)}s"></i>`} sn.innerHTML=h})();
-renderTabs();render();drawMap(true);
+renderTabs();render();setSheet("half");drawMap(true);
 map.on("load",()=>{map.resize();const a=document.querySelector(".maplibregl-ctrl-attrib");if(a){a.classList.remove("maplibregl-compact-show");a.removeAttribute("open")}});
 </script>
 </body></html>
